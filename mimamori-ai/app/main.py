@@ -17,6 +17,9 @@ db.init()
 
 # ---------- 認証 ----------
 def require_admin(x_admin_token: str = Header(default="")):
+    # 初期値のままだと第三者が発信APIを叩けて課金されるため、設定するまで全拒否
+    if config.ADMIN_TOKEN in ("", "change-me") or len(config.ADMIN_TOKEN) < 16 and not config.ALLOW_SHORT_TOKEN:
+        raise HTTPException(503, "ADMIN_TOKEN を16文字以上の強い値に設定してください")
     if not hmac.compare_digest(x_admin_token, config.ADMIN_TOKEN):
         raise HTTPException(401, "invalid admin token")
 

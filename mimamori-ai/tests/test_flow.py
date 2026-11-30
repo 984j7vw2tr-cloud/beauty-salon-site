@@ -2,6 +2,7 @@ import os, tempfile
 os.environ["DB_PATH"] = os.path.join(tempfile.mkdtemp(), "t.db")
 os.environ["PUBLIC_BASE_URL"] = "http://testserver"
 os.environ["ADMIN_TOKEN"] = "tok"
+os.environ["ALLOW_SHORT_TOKEN"] = "1"
 
 from fastapi.testclient import TestClient
 from app import db, llm, main, notify

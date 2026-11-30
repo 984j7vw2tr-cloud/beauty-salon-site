@@ -17,7 +17,9 @@ PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "")
 LINE_CHANNEL_ACCESS_TOKEN = os.getenv("LINE_CHANNEL_ACCESS_TOKEN", "")
 
 # 管理APIの簡易認証(通話開始エンドポイント用)
-ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "change-me")
+ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "")
+# テスト用。本番では絶対に設定しない。
+ALLOW_SHORT_TOKEN = os.getenv("ALLOW_SHORT_TOKEN", "") == "1"
 
 DB_PATH = os.getenv("DB_PATH", "mimamori.db")
 
