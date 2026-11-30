@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+anthropic
+twilio
+httpx
+python-multipart
+pytest
